@@ -1,0 +1,90 @@
+version: "3.3"
+
+services:
+  pubsub:
+    build:
+      context: .
+      dockerfile: ./src/Dockerfile
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+    env_file:
+      - .env
+      - ./etc/migrator/env/.test.env
+    volumes:
+      - ./.copyright.tmpl:/.copyright.tmpl
+      - ./vendors:/vendors
+      - ./src:/app
+
+  # Test database section
+  test-database:
+    image: "${REPOSITORY_URL}/base/postgres:12.5-alpine"
+    # DB Version: 12
+    # OS Type: linux
+    # DB Type: web
+    # Total Memory (RAM): 512 MB
+    # CPUs num: 2
+    # Connections num: 20
+    # Data Storage: ssd
+    command: postgres
+      -c 'max_connections=20'
+      -c 'shared_buffers=128MB'
+      -c 'effective_cache_size=384MB'
+      -c 'maintenance_work_mem=32MB'
+      -c 'checkpoint_completion_target=0.7'
+      -c 'wal_buffers=3932kB'
+      -c 'default_statistics_target=100'
+      -c 'random_page_cost=1.1'
+      -c 'effective_io_concurrency=200'
+      -c 'work_mem=6553kB'
+      -c 'min_wal_size=1GB'
+      -c 'max_wal_size=4GB'
+      -c 'max_worker_processes=2'
+      -c 'max_parallel_workers_per_gather=1'
+      -c 'max_parallel_workers=2'
+      -c 'max_parallel_maintenance_workers=1'
+    environment:
+      - POSTGRES_HOST=test-database
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=test-deps
+      - POSTGRES_USER=deps-postgres
+      - POSTGRES_PASSWORD=deps-postgres-password
+    env_file: ./etc/migrator/env/.test.env
+    volumes:
+      - test-postgres:/var/lib/postgresql/data
+
+  migrator:
+    build:
+      context: .
+      dockerfile: ./etc/migrator/Dockerfile
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+    env_file: ./etc/migrator/env/.test.env
+    environment:
+      - MASTER_CHANGELOG=./migrations/master.yaml
+    depends_on:
+      - test-database
+    volumes:
+      - ./etc/migrator/migrations:/app/migrations
+
+  # RabbitMQ section
+  test-rabbitmq:
+    image: "${REPOSITORY_URL}/base/rabbitmq:3.7.8-management-alpine"
+    ports:
+      - 15672:15672
+
+  # KAFKA section
+  zookeeper:
+    image: "${REPOSITORY_URL}/base/zookeeper:3.8"
+    environment:
+      - ALLOW_ANONYMOUS_LOGIN=yes
+
+  kafka:
+    image: "${REPOSITORY_URL}/base/kafka:3.2"
+    environment:
+      - KAFKA_CFG_ZOOKEEPER_CONNECT=zookeeper:2181
+      - ALLOW_PLAINTEXT_LISTENER=yes
+    depends_on:
+      - zookeeper
+
+volumes:
+  test-postgres:

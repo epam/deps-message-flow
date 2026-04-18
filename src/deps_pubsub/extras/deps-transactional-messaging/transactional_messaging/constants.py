@@ -1,0 +1,1 @@
+TRANSACTIONAL_OUTBOX_AUTH_HEADER = "x-to-user-creds"

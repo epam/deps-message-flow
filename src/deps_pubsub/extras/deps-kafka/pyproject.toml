@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "deps-kafka"
+version = "4.0.2"
+description = "DEPS adapter for Apache Kafka messaging service"
+authors = ["Elchyn"]
+
+[tool.poetry.dependencies]
+python = "^3.7"
+confluent-kafka = "~2.6.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "~6.2.5"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,44 @@
+# GitLab CI config
+stages:
+  - lint
+  - tests
+
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+  DOCKER_HOST: tcp://localhost:2375/
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+
+lint:
+  stage: lint
+  extends:
+    - .defaults
+  script:
+    - make mypy-check
+    - make lint
+    - make format-check
+
+tests:
+  stage: tests
+  extends:
+    - .defaults
+  script:
+    - make tests-integration
+
+.defaults:
+  services:
+    - name: docker:24.0.5-dind
+      entrypoint: ["env", "-u", "DOCKER_HOST"]
+      command: ["dockerd-entrypoint.sh"]
+  image: docker:24.0.5
+  tags:
+    - kubernetes
+  before_script:
+    - while ! nc -z localhost 2375 ; do sleep 1 ; done
+    - docker --version
+    - apk add --no-cache make git docker-compose openssh-client openssl-dev libffi-dev
+    - docker login $REGISTRY_URL -u $ARTIFACTORY_USERNAME -p $REGISTRY_PASSWORD
+    - echo "REPORISTORY_URL=$REPOSITORY_URL" > .env
+    - docker-compose build --compress --force-rm pubsub
+  after_script:
+    - docker-compose down

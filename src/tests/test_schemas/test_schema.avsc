@@ -1,0 +1,7 @@
+{"namespace": "test.avro",
+ "type": "record",
+ "name": "SimpleEvent",
+ "fields": [
+     {"name": "aggregate_id", "type": "string"}
+ ]
+}
