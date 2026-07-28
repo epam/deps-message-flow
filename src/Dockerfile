@@ -1,5 +1,5 @@
 ARG REPOSITORY_URL
-FROM ${REPOSITORY_URL}/base/python:3.9.7-slim
+FROM ${REPOSITORY_URL:+$REPOSITORY_URL/base/}python:3.9.7-slim
 
 RUN apt-get update \
     && apt-get install --no-install-recommends -y \

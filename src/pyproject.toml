@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "deps-pubsub"
+name = "deps-message-flow"
 version = "2.1.1"
 description = "DEPS adapters for pub/sub messaging architecture"
 authors = []
