@@ -1,5 +1,5 @@
-from deps_pubsub.sagas.orchestration import *
-from deps_pubsub.sagas.orchestration_simple_dsl import *
+from deps_message_flow.sagas.orchestration import *
+from deps_message_flow.sagas.orchestration_simple_dsl import *
 
 from .conditional_saga_data import ConditionalSagaData
 

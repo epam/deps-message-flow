@@ -9,7 +9,7 @@ from deps_gcp_pubsub import GooglePubSubClient
 from deps_gcp_pubsub.consumer import GooglePubSubConsumer
 from deps_gcp_pubsub.settings import GooglePubSubSettings
 
-from deps_pubsub.messaging.common import Message
+from deps_message_flow.messaging.common import Message
 
 from .utils import (
     GCP_TOPIC_NAME,

@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 import factory
 
-from deps_pubsub.commands.common import Command
+from deps_message_flow.commands.common import Command
 
 
 @dataclass

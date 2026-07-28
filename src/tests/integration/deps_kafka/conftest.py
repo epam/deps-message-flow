@@ -10,7 +10,7 @@ from confluent_kafka.admin import AdminClient, NewTopic
 from deps_kafka import KafkaClient, KafkaConsumer, KafkaProducer, KafkaSettings
 
 import tests.integration.deps_kafka.config as config
-from deps_pubsub.messaging.common.message import Message
+from deps_message_flow.messaging.common.message import Message
 
 
 @pytest.fixture(autouse=True, scope="function")

@@ -4,7 +4,7 @@ from typing import Type
 
 import pytest
 
-from deps_pubsub.common.deps_settings.base_settings import BaseSettings
+from deps_message_flow.common.deps_settings.base_settings import BaseSettings
 
 
 class TestEnum(Enum):

@@ -2,8 +2,8 @@ import json
 from dataclasses import asdict
 from uuid import uuid4
 
-from deps_pubsub.events.common import EventMessageHeaders
-from deps_pubsub.events.publisher import DomainEventPublisher
+from deps_message_flow.events.common import EventMessageHeaders
+from deps_message_flow.events.publisher import DomainEventPublisher
 from tests.factories import EventFactory
 
 

@@ -11,46 +11,40 @@ prereq:
 
 .PHONY: build
 build:
-	docker-compose build
+	docker compose build
 
 mypy-check:
 	@#@ Run typechecking using mypy
-	docker-compose run --rm --no-deps -u "$(CURRENT_UID)" pubsub mypy deps_pubsub --ignore-missing-imports
+	docker compose run --rm --no-deps -u "$(CURRENT_UID)" message-flow mypy deps_message_flow --ignore-missing-imports
 
 lint:
 	@#@ Run linter
-	docker-compose run --rm --no-deps -u "$(CURRENT_UID)" pubsub flake8 deps_pubsub
+	docker compose run --rm --no-deps -u "$(CURRENT_UID)" message-flow flake8 deps_message_flow
 
 format:
-	docker-compose run --rm --no-deps -u "$(CURRENT_UID)" pubsub black --exclude 'vendors' -l 120 .
-	docker-compose run --rm --no-deps -u "$(CURRENT_UID)" pubsub isort --settings-path /app/setup.cfg .
+	docker compose run --rm --no-deps -u "$(CURRENT_UID)" message-flow black --exclude 'vendors' -l 120 .
+	docker compose run --rm --no-deps -u "$(CURRENT_UID)" message-flow isort --settings-path /app/setup.cfg .
 
 format-check:
-	docker-compose run --rm --no-deps -u "$(CURRENT_UID)" pubsub black --exclude 'vendors' -l 120 --check .
-	docker-compose run --rm --no-deps -u "$(CURRENT_UID)" pubsub isort --settings-path /app/setup.cfg --check-only .
-
-
-copyright-headers:
-	@#@ Add copyright headers to all project sourse code files
-	docker-compose run --rm pubsub licenseheaders --dir . --tmpl /.copyright.tmpl --current-year
-
+	docker compose run --rm --no-deps -u "$(CURRENT_UID)" message-flow black --exclude 'vendors' -l 120 --check .
+	docker compose run --rm --no-deps -u "$(CURRENT_UID)" message-flow isort --settings-path /app/setup.cfg --check-only .
 
 tests-unit:
-	docker-compose -f docker-compose.yml run --rm --no-deps pubsub pytest -vv -x tests/unit
+	docker compose -f docker-compose.yml run --rm --no-deps message-flow pytest -vv -x tests/unit
 
 tests-integration:
-	docker-compose -f docker-compose.yml rm -f
-	docker-compose -f docker-compose.yml up -d test-rabbitmq test-database zookeeper kafka
-	docker-compose -f docker-compose.yml run --rm migrator update
-	docker-compose -f docker-compose.yml run --rm -u "$(CURRENT_UID)" pubsub pytest -s -vv -x tests/integration
-	docker-compose -f docker-compose.yml down
-	docker-compose -f docker-compose.yml rm -f
+	docker compose -f docker-compose.yml rm -f
+	docker compose -f docker-compose.yml up -d test-rabbitmq test-database kafka
+	docker compose -f docker-compose.yml run --rm migrator update
+	docker compose -f docker-compose.yml run --rm -u "$(CURRENT_UID)" message-flow pytest -s -vv -x tests/integration
+	docker compose -f docker-compose.yml down
+	docker compose -f docker-compose.yml rm -f
 
 tests: | tests-unit tests-integration
 
 shell:
 	@#@ Open poetry shell
-	docker-compose run --rm pubsub bash
+	docker compose run --rm message-flow bash
 
 ci: | prereq format-check lint mypy-check tests
 	@#@ Run CI checks

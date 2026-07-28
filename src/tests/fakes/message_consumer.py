@@ -1,7 +1,7 @@
 from queue import Empty, Queue
 from typing import Any, Optional, Set
 
-from deps_pubsub.messaging.consumer import IMessageConsumer
+from deps_message_flow.messaging.consumer import IMessageConsumer
 
 
 class FakeMessageConsumer(IMessageConsumer):

@@ -3,7 +3,7 @@ from typing import Optional
 
 import factory
 
-from deps_pubsub.events.common import DomainEvent
+from deps_message_flow.events.common import DomainEvent
 
 
 @dataclass

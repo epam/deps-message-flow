@@ -1,5 +1,5 @@
 ARG REPOSITORY_URL
-FROM ${REPOSITORY_URL}/base/python:3.9.7-slim
+FROM ${REPOSITORY_URL:+$REPOSITORY_URL/base/}python:3.9.7-slim
 
 RUN apt-get update \
     && apt-get install --no-install-recommends -y \
@@ -18,7 +18,6 @@ WORKDIR /app/
 
 # Copy poetry.lock* in case it doesn't exist in the repo
 COPY ./src/pyproject.toml ./src/poetry.lock* /app/
-COPY .copyright.tmpl /
 COPY ./src /app
 
 # Upgrade pip version so cryptography wheel could be installed

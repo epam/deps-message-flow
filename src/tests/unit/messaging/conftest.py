@@ -1,6 +1,6 @@
 import pytest
 
-from deps_pubsub.messaging.producer import MessageUoW, MessageUoWProducer
+from deps_message_flow.messaging.producer import MessageUoW, MessageUoWProducer
 from tests.fakes import FakeMessageListProducer
 
 

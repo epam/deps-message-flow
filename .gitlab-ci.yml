@@ -39,6 +39,6 @@ tests:
     - apk add --no-cache make git docker-compose openssh-client openssl-dev libffi-dev
     - docker login $REGISTRY_URL -u $ARTIFACTORY_USERNAME -p $REGISTRY_PASSWORD
     - echo "REPORISTORY_URL=$REPOSITORY_URL" > .env
-    - docker-compose build --compress --force-rm pubsub
+    - docker-compose build --compress --force-rm message-flow
   after_script:
     - docker-compose down

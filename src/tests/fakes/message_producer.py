@@ -1,8 +1,8 @@
 from queue import Queue
 from typing import List, Tuple
 
-from deps_pubsub.messaging.common import IMessage
-from deps_pubsub.messaging.producer import IMessageProducer
+from deps_message_flow.messaging.common import IMessage
+from deps_message_flow.messaging.producer import IMessageProducer
 
 MessageInfo = Tuple[str, IMessage]
 

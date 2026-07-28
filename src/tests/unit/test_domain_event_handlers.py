@@ -1,7 +1,7 @@
 from uuid import uuid4
 
-from deps_pubsub.events.subscriber.domain_event_handler import DomainEventHandler
-from deps_pubsub.events.subscriber.domain_event_handlers_builder import (
+from deps_message_flow.events.subscriber.domain_event_handler import DomainEventHandler
+from deps_message_flow.events.subscriber.domain_event_handlers_builder import (
     DomainEventHandlersBuilder,
 )
 from tests.factories import MessageFactory

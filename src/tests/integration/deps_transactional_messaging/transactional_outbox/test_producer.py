@@ -5,7 +5,7 @@ from transactional_messaging import MessageRepository, UserContextVar
 from transactional_messaging.constants import TRANSACTIONAL_OUTBOX_AUTH_HEADER
 from transactional_outbox import TOProducer
 
-from deps_pubsub.messaging.common import Message
+from deps_message_flow.messaging.common import Message
 
 
 @pytest.fixture

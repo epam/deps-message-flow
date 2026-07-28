@@ -1,6 +1,6 @@
 from typing import Dict
 
-from deps_pubsub.commands.consumer import (
+from deps_message_flow.commands.consumer import (
     CommandWithDestination,
     CommandWithDestinationBuilder,
 )

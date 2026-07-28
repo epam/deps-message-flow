@@ -10,7 +10,7 @@ from deps_gcp_pubsub.subscription import Subscription
 from google.api_core.exceptions import AlreadyExists
 from google.cloud.pubsub_v1.subscriber.message import Message as GCPMessage
 
-from deps_pubsub.messaging.common import Message
+from deps_message_flow.messaging.common import Message
 
 GCP_SERVICE_ACCOUNT_INFO = os.environ.get("GCP_SERVICE_ACCOUNT_INFO")
 GCP_PROJECT_NAME = os.environ.get("GCP_PROJECT_NAME")

@@ -6,22 +6,22 @@ from uuid import uuid4
 import pytest
 from pytest_factoryboy import register
 
-from deps_pubsub.commands.common import CommandMessageHeaders
-from deps_pubsub.commands.common.command import Command
-from deps_pubsub.commands.common.command_util import make_message_for_command
-from deps_pubsub.commands.consumer import (
+from deps_message_flow.commands.common import CommandMessageHeaders
+from deps_message_flow.commands.common.command import Command
+from deps_message_flow.commands.common.command_util import make_message_for_command
+from deps_message_flow.commands.consumer import (
     CommandDispatcher,
     CommandWithDestinationBuilder,
 )
-from deps_pubsub.commands.consumer.command_handlers_builder import (
+from deps_message_flow.commands.consumer.command_handlers_builder import (
     CommandHandlersBuilder,
 )
-from deps_pubsub.events.common.domain_event import DomainEvent
-from deps_pubsub.events.common.event_message_headers import EventMessageHeaders
-from deps_pubsub.events.mappers.avro import AvroDeserializer, AvroSerializer
-from deps_pubsub.events.publisher import DomainEventPublisher
-from deps_pubsub.events.subscriber import DomainEventDispatcher
-from deps_pubsub.events.subscriber.domain_event_handlers_builder import (
+from deps_message_flow.events.common.domain_event import DomainEvent
+from deps_message_flow.events.common.event_message_headers import EventMessageHeaders
+from deps_message_flow.events.mappers.avro import AvroDeserializer, AvroSerializer
+from deps_message_flow.events.publisher import DomainEventPublisher
+from deps_message_flow.events.subscriber import DomainEventDispatcher
+from deps_message_flow.events.subscriber.domain_event_handlers_builder import (
     DomainEventHandlersBuilder,
 )
 from tests.factories import (

@@ -1,4 +1,4 @@
-from deps_pubsub.common.deps_settings.base_settings import BaseSettings
+from deps_message_flow.common.deps_settings.base_settings import BaseSettings
 
 
 def test_base_settings():

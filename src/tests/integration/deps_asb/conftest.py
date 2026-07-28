@@ -6,7 +6,7 @@ from deps_asb.config import ASBSettings
 from deps_asb.consumer import ASBConsumer
 from deps_asb.producer import ASBProducer
 
-from deps_pubsub.messaging.common.message import Message
+from deps_message_flow.messaging.common.message import Message
 from tests.integration.deps_asb.utils import (
     CHANNEL,
     CHANNEL2,

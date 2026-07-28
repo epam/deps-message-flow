@@ -1,4 +1,4 @@
-from deps_pubsub.messaging.common import IMessage
+from deps_message_flow.messaging.common import IMessage
 
 __all__ = ["MessageWithDestination"]
 

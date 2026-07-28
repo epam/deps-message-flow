@@ -1,4 +1,4 @@
-from deps_pubsub.commands.common import Command
+from deps_message_flow.commands.common import Command
 
 __all__ = [
     "Do1Command",

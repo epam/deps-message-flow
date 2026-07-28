@@ -2,7 +2,7 @@ from typing import Any, Dict, Generic, List, Optional, TypeVar
 
 from pytest import fail
 
-from deps_pubsub.commands.common import (
+from deps_message_flow.commands.common import (
     Command,
     CommandMessageHeaders,
     CommandReplyOutcome,
@@ -10,12 +10,12 @@ from deps_pubsub.commands.common import (
     ReplyMessageHeaders,
     Success,
 )
-from deps_pubsub.commands.producer import CommandProducer
-from deps_pubsub.events.mappers import JsonMapper
-from deps_pubsub.messaging.common import IMessage
-from deps_pubsub.messaging.producer import IMessageProducer, MessageBuilder
-from deps_pubsub.sagas.orchestration import *
-from deps_pubsub.sagas.orchestration_simple_dsl import *
+from deps_message_flow.commands.producer import CommandProducer
+from deps_message_flow.events.mappers import JsonMapper
+from deps_message_flow.messaging.common import IMessage
+from deps_message_flow.messaging.producer import IMessageProducer, MessageBuilder
+from deps_message_flow.sagas.orchestration import *
+from deps_message_flow.sagas.orchestration_simple_dsl import *
 
 from .message_with_destination import MessageWithDestination
 

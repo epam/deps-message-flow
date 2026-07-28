@@ -2,7 +2,7 @@ import json
 from dataclasses import asdict
 from uuid import uuid4
 
-from deps_pubsub.commands.common import make_message_for_command
+from deps_message_flow.commands.common import make_message_for_command
 from tests.factories import CommandFactory
 
 

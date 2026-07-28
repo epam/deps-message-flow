@@ -2,9 +2,9 @@ from typing import Any, Optional, Type, Union
 
 import pytest
 
-from deps_pubsub.common.deps_settings.base_settings import BaseSettings
-from deps_pubsub.common.deps_settings.exceptions import ValidationError
-from deps_pubsub.common.deps_settings.validators import SettingsFieldValidator
+from deps_message_flow.common.deps_settings.base_settings import BaseSettings
+from deps_message_flow.common.deps_settings.exceptions import ValidationError
+from deps_message_flow.common.deps_settings.validators import SettingsFieldValidator
 
 from .conftest import TestEnum, TestStrEnum
 

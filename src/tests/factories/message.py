@@ -4,9 +4,9 @@ from uuid import uuid4
 
 import factory
 
-from deps_pubsub.commands.common import CommandMessageHeaders
-from deps_pubsub.events.common.event_message_headers import EventMessageHeaders
-from deps_pubsub.messaging.common import Message
+from deps_message_flow.commands.common import CommandMessageHeaders
+from deps_message_flow.events.common.event_message_headers import EventMessageHeaders
+from deps_message_flow.messaging.common import Message
 from tests.factories.command import CommandFactory, SimpleCommand
 from tests.factories.event import EventFactory, SimpleEvent
 

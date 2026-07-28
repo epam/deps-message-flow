@@ -2,7 +2,9 @@ from queue import Empty
 
 import pytest
 
-from deps_pubsub.commands.common.command_message_headers import CommandMessageHeaders
+from deps_message_flow.commands.common.command_message_headers import (
+    CommandMessageHeaders,
+)
 from tests.factories.message import CommandMessageFactory
 
 

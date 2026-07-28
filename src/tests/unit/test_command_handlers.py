@@ -1,7 +1,7 @@
 from uuid import uuid4
 
-from deps_pubsub.commands.consumer import CommandHandlersBuilder
-from deps_pubsub.commands.consumer.command_handler import CommandHandler
+from deps_message_flow.commands.consumer import CommandHandlersBuilder
+from deps_message_flow.commands.consumer.command_handler import CommandHandler
 from tests.factories import CommandMessageFactory
 from tests.factories.command import Command, SimpleCommand
 

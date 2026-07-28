@@ -1,10 +1,10 @@
 import pytest
 
-from deps_pubsub.events.common import DomainEvent
-from deps_pubsub.events.exceptions import SchemaNotFound
-from deps_pubsub.events.exceptions.common import DeserializationError
-from deps_pubsub.events.exceptions.mappers import MessageTooSmall
-from deps_pubsub.events.mappers.avro import AvroDeserializer, AvroSerializer
+from deps_message_flow.events.common import DomainEvent
+from deps_message_flow.events.exceptions import SchemaNotFound
+from deps_message_flow.events.exceptions.common import DeserializationError
+from deps_message_flow.events.exceptions.mappers import MessageTooSmall
+from deps_message_flow.events.mappers.avro import AvroDeserializer, AvroSerializer
 from tests.factories.event import SimpleEvent
 
 

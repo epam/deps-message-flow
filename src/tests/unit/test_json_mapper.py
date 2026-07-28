@@ -4,8 +4,8 @@ from uuid import uuid4
 
 import pytest
 
-from deps_pubsub.events.exceptions import RequiredFieldsMissing
-from deps_pubsub.events.mappers import JsonMapper
+from deps_message_flow.events.exceptions import RequiredFieldsMissing
+from deps_message_flow.events.mappers import JsonMapper
 from tests.factories import OptionalFieldEvent, SimpleEvent
 
 

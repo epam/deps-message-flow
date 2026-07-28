@@ -3,7 +3,7 @@ from typing import List
 from sqlalchemy.engine import Connection, NestedTransaction
 from transactional_messaging import ConnectionProvider
 
-from deps_pubsub.interfaces import IUoW
+from deps_message_flow.interfaces import IUoW
 
 
 class DummyUoW(IUoW):

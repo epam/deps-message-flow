@@ -1,7 +1,7 @@
 import json
 from uuid import uuid4
 
-from deps_pubsub.sagas.orchestration import ISagaInstanceRepository, SagaInstance
+from deps_message_flow.sagas.orchestration import ISagaInstanceRepository, SagaInstance
 
 
 class FakeSagaInstanceRepository(ISagaInstanceRepository):

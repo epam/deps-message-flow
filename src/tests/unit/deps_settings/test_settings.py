@@ -5,8 +5,8 @@ from typing import Type
 import pytest
 from _pytest.monkeypatch import MonkeyPatch
 
-from deps_pubsub.common.deps_settings.base_settings import BaseSettings
-from deps_pubsub.common.deps_settings.exceptions import (
+from deps_message_flow.common.deps_settings.base_settings import BaseSettings
+from deps_message_flow.common.deps_settings.exceptions import (
     RequiredFieldsMissing,
     SerializationError,
     ValidationErrors,

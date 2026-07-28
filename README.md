@@ -1,7 +1,7 @@
-# DEPS Pubsub 
+# DEPS Message Flow 
 
 ## Description
-DEPS Pubsub - package that contains pub/sub interfaces and provides extra packages
+DEPS MessageFlow - package that contains pub/sub interfaces and provides extra packages
 that allow messaging between services using different pub/sub implementations (google pub/sub, rabbitmq, etc.)
 
 ## Building

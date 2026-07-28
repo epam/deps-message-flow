@@ -1,6 +1,6 @@
 from typing import Protocol
 
-from deps_pubsub.commands.common import Failure, Success
+from deps_message_flow.commands.common import Failure, Success
 
 from ..conditional_saga import *
 
